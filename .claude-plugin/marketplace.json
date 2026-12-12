@@ -1,0 +1,14 @@
+{
+  "name": "ai-quota-monitor",
+  "description": "Claude Code plugin for the AI Quota Monitor Chrome extension.",
+  "owner": { "name": "AI Quota Monitor", "url": "https://aiquotamonitor.com" },
+  "plugins": [
+    {
+      "name": "ai-quota-monitor-logs",
+      "source": "./",
+      "description": "Lets the AI Quota Monitor Chrome extension count your Claude Code tokens again on Chrome 159+ (hard links to your logs in ~/claude-usage, no copies).",
+      "homepage": "https://github.com/3L1AS/ai-quota-monitor-claude-plugin",
+      "license": "MIT"
+    }
+  ]
+}

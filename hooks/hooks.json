@@ -1,0 +1,26 @@
+{
+  "description": "Keeps Claude Code's logs readable for the AI Quota Monitor Chrome extension (hard links in ~/claude-usage)",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/link-logs.sh\"", "async": true }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/link-logs.sh\"", "async": true }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/link-logs.sh\"", "async": true }
+        ]
+      }
+    ]
+  }
+}

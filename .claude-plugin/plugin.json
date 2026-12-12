@@ -1,0 +1,9 @@
+{
+  "name": "ai-quota-monitor-logs",
+  "version": "0.1.0",
+  "description": "Lets the AI Quota Monitor Chrome extension count your Claude Code tokens again on Chrome 159+, which blocks extensions from reading ~/.claude. Keeps hard links to your Claude Code logs in ~/claude-usage (no copies, no extra space).",
+  "author": { "name": "AI Quota Monitor", "url": "https://aiquotamonitor.com" },
+  "homepage": "https://github.com/3L1AS/ai-quota-monitor-claude-plugin",
+  "repository": "https://github.com/3L1AS/ai-quota-monitor-claude-plugin",
+  "license": "MIT"
+}
