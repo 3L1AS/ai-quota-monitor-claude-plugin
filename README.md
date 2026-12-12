@@ -47,7 +47,7 @@ Then delete the `claude-usage` folder. Do delete it: once the plugin is gone, no
 ## Requirements
 
 - Claude Code on your computer (not Claude Code on the web: those sessions keep no logs on your machine).
-- `bash`: built in on macOS and Linux; on Windows, the Git Bash that Claude Code uses.
+- macOS and Linux: `bash` (built in). Windows: works with or without Git for Windows; without it, Claude Code runs hooks in PowerShell and the plugin's PowerShell version (`scripts/link-logs.ps1`) does the linking. On macOS/Linux the PowerShell hook simply finds no `powershell` and does nothing.
 - `~/claude-usage` on the same drive as `~/.claude` (hard links can't cross drives). Set `AQM_CLAUDE_LOGS` to use another folder on the same drive.
 
 AI Quota Monitor is an independent project and is not made by or affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic.

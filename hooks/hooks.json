@@ -1,24 +1,27 @@
 {
-  "description": "Keeps Claude Code's logs readable for the AI Quota Monitor Chrome extension (hard links in ~/claude-usage)",
+  "description": "Keeps Claude Code's logs readable for the AI Quota Monitor Chrome extension (hard links in ~/claude-usage). The bash hook does the work where bash runs hooks (macOS, Linux, Windows with Git Bash); the PowerShell hook covers Windows without Git Bash and steps aside when started from Git Bash.",
   "hooks": {
     "SessionStart": [
       {
         "hooks": [
-          { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/link-logs.sh\"", "async": true }
+          { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/link-logs.sh\"", "async": true },
+          { "type": "command", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${CLAUDE_PLUGIN_ROOT}/scripts/link-logs.ps1\"", "async": true }
         ]
       }
     ],
     "Stop": [
       {
         "hooks": [
-          { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/link-logs.sh\"", "async": true }
+          { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/link-logs.sh\"", "async": true },
+          { "type": "command", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${CLAUDE_PLUGIN_ROOT}/scripts/link-logs.ps1\"", "async": true }
         ]
       }
     ],
     "SubagentStop": [
       {
         "hooks": [
-          { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/link-logs.sh\"", "async": true }
+          { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/link-logs.sh\"", "async": true },
+          { "type": "command", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${CLAUDE_PLUGIN_ROOT}/scripts/link-logs.ps1\"", "async": true }
         ]
       }
     ]
