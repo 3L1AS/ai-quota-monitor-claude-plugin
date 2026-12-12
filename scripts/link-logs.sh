@@ -25,7 +25,11 @@ out="$dst/projects"
 [ -t 0 ] || cat >/dev/null 2>&1
 
 [ -d "$src" ] || exit 0
+# Owner-only, like ~/.claude: the links make the transcripts reachable
+# through this folder, so other accounts on the computer must not get in.
+umask 077
 mkdir -p "$out" 2>/dev/null || exit 0
+chmod 700 "$dst" "$out" 2>/dev/null
 
 # One run at a time (Stop and SubagentStop can fire together). A lock older
 # than 10 minutes is left over from a killed run.
